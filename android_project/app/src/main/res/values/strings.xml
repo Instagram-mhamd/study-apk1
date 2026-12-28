@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قفل الدراسة الصارم</string>
+    <string name="device_admin_description">تفعيل وضع القفل الفائق الصرامة (Device Owner Kiosk Mode) لمنع الخروج من التطبيق أثناء جلسات الدراسة.</string>
+
+    <string name="status_owner_active">مفعّل كمدير جهاز (Device Owner)</string>
+    <string name="status_owner_active_desc">القفل الفائق الصارم جاهز بالكامل — سيختفي شريط النظام والإشعارات وأزرار التنقل أثناء الدراسة.</string>
+    <string name="status_owner_inactive">غير مفعّل كمدير جهاز</string>
+    <string name="status_owner_inactive_desc">سيعمل التطبيق في وضع تثبيت محدود. لتفعيل القفل الصارم الكامل نفّذ أمر ADB أدناه.</string>
+
+    <string name="btn_revoke_owner">إلغاء صلاحية Device Owner</string>
+    <string name="btn_show_adb">طريقة التفعيل (ADB)</string>
+    <string name="btn_copy_adb">نسخ الأمر</string>
+    <string name="adb_command">adb shell dpm set-device-owner com.studylock.kiosk/.MyDeviceAdminReceiver</string>
+    <string name="adb_copied">تم نسخ أمر التفعيل</string>
+
+    <string name="section_new_session">بدء جلسة دراسة جديدة</string>
+    <string name="label_subject">اسم المادة</string>
+    <string name="hint_subject">مثال: الرياضيات، الفيزياء، البرمجة…</string>
+    <string name="label_duration">مدة الجلسة (بالدقائق)</string>
+    <string name="hint_duration">45</string>
+    <string name="btn_start_study">بدء الدراسة</string>
+
+    <string name="section_history">سجل الجلسات الدراسية</string>
+    <string name="history_empty">لا توجد جلسات مسجلة بعد. ابدأ أول جلسة دراسة ليتم حفظها هنا تلقائياً.</string>
+
+    <string name="error_empty_subject">يرجى إدخال اسم المادة أولاً.</string>
+    <string name="error_invalid_duration">يرجى إدخال مدة صحيحة (من 1 إلى 720 دقيقة).</string>
+
+    <string name="lock_mode_active">وضع القفل الصارم نشط</string>
+    <string name="lock_mode_limited">وضع الدراسة نشط (بصلاحيات محدودة)</string>
+    <string name="btn_emergency_unlock">فك قفل طارئ</string>
+
+    <string name="time_up_title">انتهى وقت الجلسة</string>
+    <string name="time_up_subtitle">اختر تمديد الدراسة أو إنهاء الجلسة وحفظها في السجل. يظل القفل نشطاً حتى تختار.</string>
+    <string name="label_extra_minutes">إضافة دقائق إضافية</string>
+    <string name="hint_extra_minutes">15</string>
+    <string name="btn_extend_session">تمديد الجلسة</string>
+    <string name="btn_finish_save">إنهاء وحفظ الجلسة</string>
+
+    <string name="math_title_emergency">فك القفل الطارئ</string>
+    <string name="math_title_revoke">إلغاء صلاحية مدير الجهاز</string>
+    <string name="math_subtitle_emergency">حل المسألة الرياضية التالية لفتح القفل وإيقاف الجلسة:</string>
+    <string name="math_subtitle_revoke">حل المسألة الرياضية التالية لتأكيد إلغاء صلاحية Device Owner:</string>
+    <string name="math_hint_answer">أدخل الناتج الصحيح</string>
+    <string name="math_btn_confirm">تأكيد الحل</string>
+    <string name="math_btn_cancel">إلغاء</string>
+    <string name="math_error_wrong">إجابة خاطئة! تم توليد مسألة جديدة.</string>
+    <string name="math_error_empty">يرجى كتابة الناتج الرقمي.</string>
+
+    <string name="toast_owner_revoked">تم إلغاء صلاحية Device Owner بنجاح. يمكنك الآن حذف التطبيق.</string>
+</resources>

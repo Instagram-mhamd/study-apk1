@@ -1,0 +1,6 @@
+{
+  "name": "StudyLock Kiosk — قفل الدراسة الفائق الصرامة",
+  "description": "مشروع أندرويد أصلي بوضع Device Owner Kiosk Mode مع محاكي تفاعلي ومتصفح ملفات كامل وملف بناء GitHub Actions APK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
