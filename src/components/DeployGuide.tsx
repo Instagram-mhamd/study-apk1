@@ -5,6 +5,7 @@ import {
   ADB_REMOVE_OWNER_NOTE,
   ADB_SET_OWNER_COMMAND,
   downloadProjectAsZip,
+  PROJECT_FILES,
 } from '../lib/projectFiles';
 
 function CommandBlock({
@@ -64,6 +65,10 @@ export function DeployGuide({
   onInspectFile: (path: string) => void;
 }) {
   const [downloading, setDownloading] = useState(false);
+  const [copiedWorkflow, setCopiedWorkflow] = useState(false);
+
+  const workflowContent =
+    PROJECT_FILES.find((f) => f.path === '.github/workflows/build_android.yml')?.content ?? '';
 
   async function handleDownloadZip() {
     setDownloading(true);
@@ -71,6 +76,16 @@ export function DeployGuide({
       await downloadProjectAsZip();
     } finally {
       setDownloading(false);
+    }
+  }
+
+  async function handleCopyWorkflow() {
+    try {
+      await navigator.clipboard.writeText(workflowContent);
+      setCopiedWorkflow(true);
+      window.setTimeout(() => setCopiedWorkflow(false), 1800);
+    } catch {
+      // ignore
     }
   }
 
@@ -91,9 +106,9 @@ export function DeployGuide({
           01. تحميل المشروع الكامل ورفعه إلى GitHub
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[#9AA5B8]">
-          يحتوي ملف ZIP على كامل ملفات Kotlin و Gradle وواجهات XML وملف البناء التلقائي في المسار{' '}
-          <span className="font-mono text-xs text-[#E6EAF2]">.github/workflows/build_android.yml</span>.
-          فك الضغط وارفع المحتويات مباشرة في جذر مستودع GitHub جديد.
+          يحتوي المستودع الآن على ملف البناء مباشرة في الجذر الرئيسي{' '}
+          <span className="font-mono text-xs text-[#E6EAF2]">.github/workflows/build_android.yml</span>{' '}
+          ويتعرف تلقائياً على مجلد <span className="font-mono text-xs text-[#E6EAF2]">android_project/</span> أو الجذر الرئيسي بعد فك الضغط. إذا لم يظهر مجلد <span className="font-mono text-xs text-[#E6EAF2]">.github</span> عند الرفع اليدوي من المتصفح، أنشئ الملف من تبويب <strong>Actions ← New workflow</strong> والصق الكود مباشرة.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <button
@@ -108,11 +123,29 @@ export function DeployGuide({
 
           <button
             type="button"
-            onClick={() => onInspectFile('.github/workflows/build_android.yml')}
+            onClick={handleCopyWorkflow}
             className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#232B3B] bg-[#121721] px-4 text-sm font-medium text-[#E6EAF2] transition-colors hover:bg-[#181F2D] whitespace-nowrap"
           >
-            <FileCode2 className="h-4 w-4 text-[#10B981]" />
-            معاينة ملف build_android.yml
+            {copiedWorkflow ? (
+              <>
+                <Check className="h-4 w-4 text-[#10B981]" />
+                تم نسخ build_android.yml
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4 text-[#10B981]" />
+                نسخ كود build_android.yml
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onInspectFile('.github/workflows/build_android.yml')}
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#232B3B] bg-transparent px-4 text-sm font-medium text-[#9AA5B8] transition-colors hover:bg-[#181F2D] hover:text-[#E6EAF2] whitespace-nowrap"
+          >
+            <FileCode2 className="h-4 w-4" />
+            معاينة الملف
           </button>
         </div>
       </section>

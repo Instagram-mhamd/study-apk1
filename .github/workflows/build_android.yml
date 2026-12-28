@@ -1,0 +1,89 @@
+name: Build StudyLock Kiosk Debug APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    name: Build Android Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect Android project directory
+        id: detect
+        shell: bash
+        run: |
+          if [ -f "android_project/settings.gradle.kts" ]; then
+            echo "dir=android_project" >> "$GITHUB_OUTPUT"
+            echo "Found Android project inside ./android_project"
+          elif [ -f "settings.gradle.kts" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+            echo "Found Android project at repository root"
+          else
+            echo "::error::Could not find settings.gradle.kts at root or inside ./android_project"
+            exit 1
+          fi
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+          cache-disabled: false
+
+      - name: Ensure Android SDK Platform 34 and Build-Tools 34.0.0
+        shell: bash
+        run: |
+          set -e
+          SDKMANAGER=""
+          if [ -n "${ANDROID_HOME:-}" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          elif [ -n "${ANDROID_SDK_ROOT:-}" ] && [ -x "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+            "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          else
+            echo "ANDROID_HOME sdkmanager not found; relying on runner preinstalled SDK."
+          fi
+
+      - name: Build Debug APK
+        shell: bash
+        run: |
+          gradle -p "${{ steps.detect.outputs.dir }}" assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK exists
+        shell: bash
+        run: |
+          APK_PATH="${{ steps.detect.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk"
+          ls -lh "${{ steps.detect.outputs.dir }}/app/build/outputs/apk/debug/"
+          test -f "$APK_PATH"
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudyLock-Kiosk-Debug-APK
+          path: ${{ steps.detect.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          if-no-files-found: error
