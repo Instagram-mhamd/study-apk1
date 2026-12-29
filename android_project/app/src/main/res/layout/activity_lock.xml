@@ -8,213 +8,321 @@
     android:background="@color/bg_canvas"
     android:keepScreenOn="true"
     android:layoutDirection="rtl"
-    android:padding="24dp"
     tools:context=".LockActivity">
 
-    <!-- مؤشر القفل العلوي -->
-    <TextView
-        android:id="@+id/tvLockBadge"
-        android:layout_width="wrap_content"
+    <!-- الشريط العلوي المدمج: اسم المادة + العداد + أزرار الذكاء الاصطناعي + فك القفل الطارئ -->
+    <LinearLayout
+        android:id="@+id/layoutTopBar"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/lock_mode_active"
-        android:textColor="@color/accent_emerald"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- زر فك القفل الطارئ في الزاوية -->
-    <Button
-        android:id="@+id/btnEmergencyUnlock"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:minHeight="36dp"
+        android:background="@color/bg_surface"
+        android:orientation="vertical"
         android:paddingHorizontal="12dp"
-        android:paddingVertical="6dp"
-        android:text="@string/btn_emergency_unlock"
-        android:textColor="@color/status_danger"
-        android:textSize="12sp"
-        app:cornerRadius="8dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:strokeColor="@color/border_hairline" />
-
-    <!-- محتوى العداد أثناء الدراسة -->
-    <LinearLayout
-        android:id="@+id/layoutCountdownContainer"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnEmergencyUnlock">
+        app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/tvLockedSubject"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textColor="@color/text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            tools:text="الرياضيات — التفاضل والتكامل" />
-
-        <TextView
-            android:id="@+id/tvTotalMinutesMeta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="@color/text_muted"
-            android:textSize="13sp"
-            tools:text="المدة الإجمالية: 45 دقيقة" />
-
-        <!-- العداد التنازلي الكبير بأرقام ثابتة العرض -->
-        <TextView
-            android:id="@+id/tvTimerDisplay"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
-            android:fontFamily="monospace"
-            android:layoutDirection="ltr"
-            android:letterSpacing="0.04"
-            android:text="45:00"
-            android:textColor="@color/text_primary"
-            android:textSize="68sp"
-            android:textStyle="bold" />
-
-        <ProgressBar
-            android:id="@+id/progressTimer"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="6dp"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="24dp"
-            android:max="1000"
-            android:progress="1000"
-            android:progressBackgroundTint="@color/border_hairline"
-            android:progressTint="@color/accent_emerald" />
-
-        <TextView
-            android:id="@+id/tvEndsAt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp"
-            tools:text="ينتهي في تمام الساعة 09:45 م" />
-    </LinearLayout>
-
-    <!-- شاشة انتهاء الوقت (00:00): خياران فقط -->
-    <LinearLayout
-        android:id="@+id/layoutTimeUpContainer"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_card_dark"
-        android:orientation="vertical"
-        android:padding="22dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnEmergencyUnlock">
-
-        <TextView
+        <!-- الصف الأول: اسم المادة + العداد التنازلي + زر فك القفل الطارئ -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/time_up_title"
-            android:textColor="@color/accent_emerald"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tvTimeUpSubjectSummary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp"
-            tools:text="المادة: الفيزياء · المدة الحالية: 45 دقيقة" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:gravity="center"
-            android:lineSpacingExtra="2dp"
-            android:text="@string/time_up_subtitle"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/tvLockedSubject"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="الرياضيات — التفاضل والتكامل" />
 
-        <!-- خيار 1: إضافة وقت إضافي -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:text="@string/label_extra_minutes"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/tvLockBadge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/lock_mode_active"
+                    android:textColor="@color/accent_emerald"
+                    android:textSize="10sp" />
+            </LinearLayout>
 
+            <!-- العداد التنازلي -->
+            <TextView
+                android:id="@+id/tvTimerDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:background="@drawable/bg_input_dark"
+                android:fontFamily="monospace"
+                android:layoutDirection="ltr"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="45:00"
+                android:textColor="@color/accent_emerald"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- زر فك القفل الطارئ -->
+            <Button
+                android:id="@+id/btnEmergencyUnlock"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:minHeight="34dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="0dp"
+                android:text="@string/btn_emergency_unlock"
+                android:textColor="@color/status_danger"
+                android:textSize="11sp"
+                app:cornerRadius="8dp"
+                app:strokeColor="@color/border_hairline" />
+        </LinearLayout>
+
+        <!-- الصف الثاني: أزرار التنقل السريع للمواقع الدراسية الثلاثة المسموحة -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/etExtraMinutes"
+            <Button
+                android:id="@+id/btnNavGemini"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="10dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_input_dark"
-                android:hint="@string/hint_extra_minutes"
-                android:inputType="number"
-                android:maxLength="3"
-                android:paddingHorizontal="14dp"
-                android:text="15"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted"
-                android:textDirection="ltr"
-                android:textSize="16sp" />
+                android:backgroundTint="@color/accent_emerald_soft"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="34dp"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="0dp"
+                android:text="Gemini"
+                android:textAllCaps="false"
+                android:textColor="@color/accent_emerald"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="8dp" />
 
             <Button
-                android:id="@+id/btnExtendSession"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:backgroundTint="@color/status_warning"
-                android:paddingHorizontal="18dp"
-                android:text="@string/btn_extend_session"
-                android:textColor="@color/black"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:cornerRadius="10dp" />
+                android:id="@+id/btnNavNotebookLm"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/bg_surface_elevated"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="34dp"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="0dp"
+                android:text="NotebookLM"
+                android:textAllCaps="false"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                app:cornerRadius="8dp" />
+
+            <Button
+                android:id="@+id/btnNavAiStudio"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/bg_surface_elevated"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="34dp"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="0dp"
+                android:text="AI Studio"
+                android:textAllCaps="false"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                app:cornerRadius="8dp" />
         </LinearLayout>
 
-        <!-- خط فاصل -->
-        <View
+        <!-- شريط التقدم الرفيع للوقت المتبقي -->
+        <ProgressBar
+            android:id="@+id/progressTimer"
+            style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginVertical="20dp"
-            android:background="@color/border_hairline" />
-
-        <!-- خيار 2: إنهاء وحفظ الجلسة -->
-        <Button
-            android:id="@+id/btnFinishAndSave"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:backgroundTint="@color/accent_emerald"
-            android:text="@string/btn_finish_save"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:cornerRadius="12dp" />
+            android:layout_height="3dp"
+            android:layout_marginTop="8dp"
+            android:max="1000"
+            android:progress="1000"
+            android:progressBackgroundTint="@color/border_hairline"
+            android:progressTint="@color/accent_emerald" />
     </LinearLayout>
+
+    <!-- خط فاصل أسفل الشريط العلوي -->
+    <View
+        android:id="@+id/topBarDivider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/border_hairline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutTopBar" />
+
+    <!-- شريط تحميل الصفحة -->
+    <ProgressBar
+        android:id="@+id/progressWebView"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/accent_emerald"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBarDivider" />
+
+    <!-- المتصفح الدراسي المقفل (WebView) يملأ باقي الشاشة -->
+    <WebView
+        android:id="@+id/webViewStudy"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/progressWebView" />
+
+    <!-- شاشة انتهاء الوقت (00:00): تغطي المتصفح وتعرض الخيارين فقط -->
+    <FrameLayout
+        android:id="@+id/layoutTimeUpContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#E60B0E14"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="24dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBarDivider">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/time_up_title"
+                android:textColor="@color/accent_emerald"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTimeUpSubjectSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                tools:text="المادة: الفيزياء · المدة الحالية: 45 دقيقة" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/time_up_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <!-- خيار 1: إضافة وقت إضافي -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/label_extra_minutes"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etExtraMinutes"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input_dark"
+                    android:hint="@string/hint_extra_minutes"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:paddingHorizontal="14dp"
+                    android:text="15"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
+                    android:textDirection="ltr"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnExtendSession"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/status_warning"
+                    android:paddingHorizontal="18dp"
+                    android:text="@string/btn_extend_session"
+                    android:textColor="@color/black"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+
+            <!-- خط فاصل -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="20dp"
+                android:background="@color/border_hairline" />
+
+            <!-- خيار 2: إنهاء وحفظ الجلسة -->
+            <Button
+                android:id="@+id/btnFinishAndSave"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:backgroundTint="@color/accent_emerald"
+                android:text="@string/btn_finish_save"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
+    </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

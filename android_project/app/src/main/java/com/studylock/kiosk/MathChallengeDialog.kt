@@ -16,17 +16,10 @@ import android.widget.TextView
 import kotlin.random.Random
 
 /**
- * نافذة تحدي رياضي عشوائي تُستخدم في:
- * 1) فك القفل الطارئ داخل LockActivity
- * 2) إلغاء صلاحية Device Owner داخل MainActivity
+ * نافذة تحدي رياضي عشوائي تُستخدم لفك القفل الطارئ داخل LockActivity.
  * تتغير المسألة الرياضية فوراً بمسألة جديدة مختلفة عند إدخال أي إجابة خاطئة.
  */
 object MathChallengeDialog {
-
-    enum class Purpose {
-        EMERGENCY_UNLOCK,
-        REVOKE_DEVICE_OWNER
-    }
 
     private data class MathProblem(
         val expression: String,
@@ -58,7 +51,6 @@ object MathChallengeDialog {
 
     fun show(
         activity: Activity,
-        purpose: Purpose,
         onSolved: () -> Unit
     ) {
         val view = LayoutInflater.from(activity).inflate(R.layout.dialog_math_challenge, null)
@@ -81,16 +73,8 @@ object MathChallengeDialog {
         val btnCancel = view.findViewById<Button>(R.id.btnMathCancel)
         val btnConfirm = view.findViewById<Button>(R.id.btnMathConfirm)
 
-        when (purpose) {
-            Purpose.EMERGENCY_UNLOCK -> {
-                tvTitle.setText(R.string.math_title_emergency)
-                tvSubtitle.setText(R.string.math_subtitle_emergency)
-            }
-            Purpose.REVOKE_DEVICE_OWNER -> {
-                tvTitle.setText(R.string.math_title_revoke)
-                tvSubtitle.setText(R.string.math_subtitle_revoke)
-            }
-        }
+        tvTitle.setText(R.string.math_title_emergency)
+        tvSubtitle.setText(R.string.math_subtitle_emergency)
 
         var currentProblem = generateProblem()
         tvExpression.text = currentProblem.expression
@@ -113,7 +97,7 @@ object MathChallengeDialog {
                 dialog.dismiss()
                 onSolved()
             } else {
-                // إجابة خاطئة -> تغيير المسألة فوراً بمسألة جديدة مختلفة
+                // إجابة خاطئة -> توليد مسألة جديدة مختلفة فوراً
                 currentProblem = generateProblem(previousAnswer = currentProblem.answer)
                 tvExpression.text = currentProblem.expression
                 etAnswer.text?.clear()

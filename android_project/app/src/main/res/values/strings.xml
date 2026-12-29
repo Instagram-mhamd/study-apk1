@@ -1,18 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">قفل الدراسة الصارم</string>
-    <string name="device_admin_description">تفعيل وضع القفل الفائق الصرامة (Device Owner Kiosk Mode) لمنع الخروج من التطبيق أثناء جلسات الدراسة.</string>
 
-    <string name="status_owner_active">مفعّل كمدير جهاز (Device Owner)</string>
-    <string name="status_owner_active_desc">القفل الفائق الصارم جاهز بالكامل — سيختفي شريط النظام والإشعارات وأزرار التنقل أثناء الدراسة.</string>
-    <string name="status_owner_inactive">غير مفعّل كمدير جهاز</string>
-    <string name="status_owner_inactive_desc">سيعمل التطبيق في وضع تثبيت محدود. لتفعيل القفل الصارم الكامل نفّذ أمر ADB أدناه.</string>
+    <string name="accessibility_service_label">حماية قفل الدراسة (Kiosk)</string>
+    <string name="accessibility_service_description">يراقب تغيير النوافذ أثناء جلسات الدراسة النشطة لإغلاق الإعدادات أو شريط الإشعارات أو أي تطبيق آخر وإعادة شاشة المؤقت فوراً. لا يقرأ أي نصوص أو كلمات مرور.</string>
 
-    <string name="btn_revoke_owner">إلغاء صلاحية Device Owner</string>
-    <string name="btn_show_adb">طريقة التفعيل (ADB)</string>
-    <string name="btn_copy_adb">نسخ الأمر</string>
-    <string name="adb_command">adb shell dpm set-device-owner com.studylock.kiosk/.MyDeviceAdminReceiver</string>
-    <string name="adb_copied">تم نسخ أمر التفعيل</string>
+    <string name="section_permissions">أذونات الحماية الصارمة</string>
+    <string name="perm_subtitle">لا يحتاج التطبيق إلى Device Owner أو حذف حسابات الهاتف. فعّل الإذنين الأساسيين أدناه لبدء الدراسة:</string>
+
+    <string name="perm_accessibility_title">خدمة إمكانية الوصول (Accessibility)</string>
+    <string name="perm_accessibility_desc">مراقبة وإغلاق أي تطبيق أو إعدادات أو شريط إشعارات أثناء الدراسة.</string>
+
+    <string name="perm_overlay_title">الظهور فوق التطبيقات (Overlay)</string>
+    <string name="perm_overlay_desc">منع سحب شريط الإشعارات وإعادة شاشة القفل للمقدمة فوراً.</string>
+
+    <string name="perm_home_title">الواجهة الرئيسية البديلة (Home Launcher)</string>
+    <string name="perm_home_desc">اختياري لزيادة الصرامة: يعيد زر الهوم المستخدم مباشرة إلى شاشة المؤقت أثناء الدراسة.</string>
+
+    <string name="perm_state_enabled">مفعّل</string>
+    <string name="perm_state_disabled">غير مفعّل</string>
+    <string name="perm_btn_enable">تفعيل</string>
+    <string name="perm_btn_configure">إعداد</string>
+
+    <string name="toast_enable_accessibility">يرجى تفعيل خدمة إمكانية الوصول (حماية قفل الدراسة) أولاً ثم العودة لبدء الدراسة.</string>
+    <string name="toast_enable_overlay">يرجى السماح بصلاحية الظهور فوق التطبيقات أولاً ثم العودة لبدء الدراسة.</string>
 
     <string name="section_new_session">بدء جلسة دراسة جديدة</string>
     <string name="label_subject">اسم المادة</string>
@@ -27,8 +38,8 @@
     <string name="error_empty_subject">يرجى إدخال اسم المادة أولاً.</string>
     <string name="error_invalid_duration">يرجى إدخال مدة صحيحة (من 1 إلى 720 دقيقة).</string>
 
-    <string name="lock_mode_active">وضع القفل الصارم نشط</string>
-    <string name="lock_mode_limited">وضع الدراسة نشط (بصلاحيات محدودة)</string>
+    <string name="lock_mode_active">القفل الصارم نشط (3 طبقات حماية)</string>
+    <string name="lock_mode_partial">القفل نشط — يُفضّل تعيين التطبيق كواجهة رئيسية</string>
     <string name="btn_emergency_unlock">فك قفل طارئ</string>
 
     <string name="time_up_title">انتهى وقت الجلسة</string>
@@ -39,14 +50,10 @@
     <string name="btn_finish_save">إنهاء وحفظ الجلسة</string>
 
     <string name="math_title_emergency">فك القفل الطارئ</string>
-    <string name="math_title_revoke">إلغاء صلاحية مدير الجهاز</string>
     <string name="math_subtitle_emergency">حل المسألة الرياضية التالية لفتح القفل وإيقاف الجلسة:</string>
-    <string name="math_subtitle_revoke">حل المسألة الرياضية التالية لتأكيد إلغاء صلاحية Device Owner:</string>
     <string name="math_hint_answer">أدخل الناتج الصحيح</string>
     <string name="math_btn_confirm">تأكيد الحل</string>
     <string name="math_btn_cancel">إلغاء</string>
     <string name="math_error_wrong">إجابة خاطئة! تم توليد مسألة جديدة.</string>
     <string name="math_error_empty">يرجى كتابة الناتج الرقمي.</string>
-
-    <string name="toast_owner_revoked">تم إلغاء صلاحية Device Owner بنجاح. يمكنك الآن حذف التطبيق.</string>
 </resources>

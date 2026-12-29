@@ -1,6 +1,6 @@
 import JSZip from 'jszip';
 
-import workflowYml from '../../android_project/.github/workflows/build_android.yml?raw';
+import workflowYml from '../../.github/workflows/build_android.yml?raw';
 import gitignoreContent from '../../android_project/.gitignore?raw';
 import readmeAr from '../../android_project/README_AR.md?raw';
 import settingsGradle from '../../android_project/settings.gradle.kts?raw';
@@ -10,13 +10,13 @@ import appBuildGradle from '../../android_project/app/build.gradle.kts?raw';
 import proguardRules from '../../android_project/app/proguard-rules.pro?raw';
 
 import androidManifest from '../../android_project/app/src/main/AndroidManifest.xml?raw';
-import deviceAdminPolicies from '../../android_project/app/src/main/res/xml/device_admin_policies.xml?raw';
+import accessibilityServiceConfig from '../../android_project/app/src/main/res/xml/accessibility_service_config.xml?raw';
 
 import studyLockAppKt from '../../android_project/app/src/main/java/com/studylock/kiosk/StudyLockApp.kt?raw';
 import sessionModelKt from '../../android_project/app/src/main/java/com/studylock/kiosk/SessionModel.kt?raw';
 import sessionStorageKt from '../../android_project/app/src/main/java/com/studylock/kiosk/SessionStorage.kt?raw';
-import kioskPolicyManagerKt from '../../android_project/app/src/main/java/com/studylock/kiosk/KioskPolicyManager.kt?raw';
-import myDeviceAdminReceiverKt from '../../android_project/app/src/main/java/com/studylock/kiosk/MyDeviceAdminReceiver.kt?raw';
+import kioskPermissionsKt from '../../android_project/app/src/main/java/com/studylock/kiosk/KioskPermissions.kt?raw';
+import kioskAccessibilityServiceKt from '../../android_project/app/src/main/java/com/studylock/kiosk/KioskAccessibilityService.kt?raw';
 import bootReceiverKt from '../../android_project/app/src/main/java/com/studylock/kiosk/BootReceiver.kt?raw';
 import mathChallengeDialogKt from '../../android_project/app/src/main/java/com/studylock/kiosk/MathChallengeDialog.kt?raw';
 import sessionAdapterKt from '../../android_project/app/src/main/java/com/studylock/kiosk/SessionAdapter.kt?raw';
@@ -66,7 +66,7 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     name: 'build_android.yml',
     category: 'build',
     language: 'yaml',
-    summary: 'سير عمل GitHub Actions لبناء Debug APK ورفعه تلقائياً في قسم Artifacts.',
+    summary: 'سير عمل GitHub Actions لبناء Debug APK تلقائياً من الجذر أو من android_project/.',
     content: workflowYml,
   },
   {
@@ -106,7 +106,7 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     name: 'proguard-rules.pro',
     category: 'build',
     language: 'text',
-    summary: 'حماية كلاسات DeviceAdminReceiver و BootReceiver عند التصغير.',
+    summary: 'حماية KioskAccessibilityService و BootReceiver عند التصغير.',
     content: proguardRules,
   },
   {
@@ -114,7 +114,7 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     name: 'README_AR.md',
     category: 'build',
     language: 'markdown',
-    summary: 'دليل التفعيل عبر ADB ورفع المشروع إلى GitHub Actions.',
+    summary: 'دليل تفعيل الأذونات الثلاثة بدون Device Owner وبناء APK عبر GitHub Actions.',
     content: readmeAr,
   },
   {
@@ -126,22 +126,22 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     content: gitignoreContent,
   },
 
-  // Manifest & Device Admin Policy
+  // Manifest & Accessibility Config
   {
     path: 'app/src/main/AndroidManifest.xml',
     name: 'AndroidManifest.xml',
     category: 'manifest',
     language: 'xml',
-    summary: 'تعريف الصلاحيات، MainActivity، LockActivity، MyDeviceAdminReceiver، و BootReceiver.',
+    summary: 'تعريف HOME Launcher على LockActivity، و KioskAccessibilityService، و SYSTEM_ALERT_WINDOW، و BootReceiver.',
     content: androidManifest,
   },
   {
-    path: 'app/src/main/res/xml/device_admin_policies.xml',
-    name: 'device_admin_policies.xml',
+    path: 'app/src/main/res/xml/accessibility_service_config.xml',
+    name: 'accessibility_service_config.xml',
     category: 'manifest',
     language: 'xml',
-    summary: 'السياسات المصرح بها لمدير الجهاز (force-lock, disable-keyguard-features, إلخ).',
-    content: deviceAdminPolicies,
+    summary: 'إعدادات خدمة إمكانية الوصول لمراقبة أحداث TYPE_WINDOW_STATE_CHANGED فقط.',
+    content: accessibilityServiceConfig,
   },
 
   // Kotlin Source Files
@@ -150,7 +150,7 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     name: 'MainActivity.kt',
     category: 'kotlin',
     language: 'kotlin',
-    summary: 'الشاشة الرئيسية: حالة Device Owner، إلغاء الصلاحية بالتحدي، بدء الجلسة، و RecyclerView.',
+    summary: 'الشاشة الرئيسية: التحقق من إذني Accessibility و Overlay وفتح إعداداتهما مباشرة، وسجل RecyclerView.',
     content: mainActivityKt,
   },
   {
@@ -158,16 +158,24 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     name: 'LockActivity.kt',
     category: 'kotlin',
     language: 'kotlin',
-    summary: 'شاشة القفل الصارم: العداد، التنبيه، التمديد أو الحفظ، وفك القفل الطارئ.',
+    summary: 'شاشة القفل الصارم: طبقة Overlay أعلى الشاشة، startLockTask()، العداد، التمديد أو الحفظ، وفك القفل الطارئ.',
     content: lockActivityKt,
   },
   {
-    path: 'app/src/main/java/com/studylock/kiosk/KioskPolicyManager.kt',
-    name: 'KioskPolicyManager.kt',
+    path: 'app/src/main/java/com/studylock/kiosk/KioskAccessibilityService.kt',
+    name: 'KioskAccessibilityService.kt',
     category: 'kotlin',
     language: 'kotlin',
-    summary: 'تطبيق وإلغاء سياسات DevicePolicyManager و LockTaskFeatures و UserRestrictions.',
-    content: kioskPolicyManagerKt,
+    summary: 'حارس الخلفية: ينفّذ GLOBAL_ACTION_BACK ويغلق شريط الإشعارات ويعيد LockActivity للمقدمة فوراً.',
+    content: kioskAccessibilityServiceKt,
+  },
+  {
+    path: 'app/src/main/java/com/studylock/kiosk/KioskPermissions.kt',
+    name: 'KioskPermissions.kt',
+    category: 'kotlin',
+    language: 'kotlin',
+    summary: 'فحص وفتح صفحات إعدادات Accessibility و Overlay و Default Home Launcher مباشرة.',
+    content: kioskPermissionsKt,
   },
   {
     path: 'app/src/main/java/com/studylock/kiosk/MathChallengeDialog.kt',
@@ -184,14 +192,6 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     language: 'kotlin',
     summary: 'إعادة فتح LockActivity فوراً بعد إعادة تشغيل الهاتف واستكمال العداد.',
     content: bootReceiverKt,
-  },
-  {
-    path: 'app/src/main/java/com/studylock/kiosk/MyDeviceAdminReceiver.kt',
-    name: 'MyDeviceAdminReceiver.kt',
-    category: 'kotlin',
-    language: 'kotlin',
-    summary: 'مستقبل أحداث مدير الجهاز ووضع Lock Task.',
-    content: myDeviceAdminReceiverKt,
   },
   {
     path: 'app/src/main/java/com/studylock/kiosk/SessionStorage.kt',
@@ -232,7 +232,7 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     name: 'activity_main.xml',
     category: 'layout',
     language: 'xml',
-    summary: 'تصميم الواجهة الرئيسية الداكنة بدعم كامل للغة العربية (RTL).',
+    summary: 'تصميم الواجهة الرئيسية الداكنة مع بطاقة الأذونات الثلاثة وإدخال الجلسة والسجل.',
     content: layoutMain,
   },
   {
@@ -274,7 +274,7 @@ export const PROJECT_FILES: ProjectFileEntry[] = [
     name: 'strings.xml',
     category: 'resources',
     language: 'xml',
-    summary: 'جميع النصوص العربية للتطبيق ورسائل التنبيه.',
+    summary: 'جميع النصوص العربية للتطبيق ورسائل الأذونات والتنبيه.',
     content: valuesStrings,
   },
   {
@@ -370,8 +370,3 @@ export function downloadSingleFile(file: ProjectFileEntry): void {
   document.body.removeChild(link);
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
-
-export const ADB_SET_OWNER_COMMAND =
-  'adb shell dpm set-device-owner com.studylock.kiosk/.MyDeviceAdminReceiver';
-export const ADB_LIST_OWNERS_COMMAND = 'adb shell dpm list-owners';
-export const ADB_REMOVE_OWNER_NOTE = 'adb shell dpm remove-active-admin com.studylock.kiosk/.MyDeviceAdminReceiver';

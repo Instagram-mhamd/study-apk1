@@ -2,13 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- صلاحيات إعادة التشغيل والتشغيل التلقائي والتنبيه -->
+    <!-- صلاحيات الحماية الصارمة بدون Device Owner + الإنترنت للمتصفح الدراسي المقفل -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
-    <uses-permission android:name="android.permission.REORDER_TASKS" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
         android:name=".StudyLockApp"
@@ -21,7 +21,7 @@
         android:theme="@style/Theme.StudyLockKiosk"
         tools:targetApi="34">
 
-        <!-- الواجهة الرئيسية -->
+        <!-- الواجهة الرئيسية للتطبيق -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -34,14 +34,13 @@
             </intent-filter>
         </activity>
 
-        <!-- شاشة القفل الصارم (Enterprise Kiosk Lock Task Mode) -->
+        <!-- شاشة القفل الصارم + واجهة رئيسية بديلة (Default Home Launcher) -->
         <activity
             android:name=".LockActivity"
             android:directBootAware="true"
             android:excludeFromRecents="true"
-            android:exported="false"
+            android:exported="true"
             android:launchMode="singleTask"
-            android:lockTaskMode="if_whitelisted"
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
             android:showWhenLocked="true"
@@ -49,32 +48,27 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <!-- مستقبل صلاحيات مدير الجهاز (Device Owner / Device Admin) -->
-        <receiver
-            android:name=".MyDeviceAdminReceiver"
-            android:description="@string/device_admin_description"
+        <!-- خدمة إمكانية الوصول لمراقبة النوافذ وإرجاع المستخدم فوراً لشاشة القفل -->
+        <service
+            android:name=".KioskAccessibilityService"
             android:directBootAware="true"
             android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin_policies" />
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-                <action android:name="android.app.action.DEVICE_ADMIN_DISABLE_REQUESTED" />
-                <action android:name="android.app.action.DEVICE_ADMIN_DISABLED" />
-                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
-                <action android:name="android.app.action.LOCK_TASK_ENTERING" />
-                <action android:name="android.app.action.LOCK_TASK_EXITING" />
+                <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
-        </receiver>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
 
-        <!-- مستقبل إعادة تشغيل الهاتف لاستعادة القفل الفوري -->
+        <!-- مستقبل إعادة تشغيل الهاتف لاستعادة شاشة القفل فوراً -->
         <receiver
             android:name=".BootReceiver"
             android:directBootAware="true"
